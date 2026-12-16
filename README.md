@@ -1,18 +1,41 @@
-# Realtime Chat Application
+# Realtime Chat App
 
-### [Live Site](https://realtime-chat-application.netlify.com)
+A chat application with rooms. Pick a name and a room, and messages appear instantly for everyone in it.
 
-![Chat Application](https://i.ytimg.com/vi/ZwFA3YMfkoc/maxresdefault.jpg)
+Based on the [JavaScript Mastery realtime chat tutorial](https://www.youtube.com/watch?v=ZwFA3YMfkoc).
 
-## Introduction
-This is a code repository for the corresponding video tutorial. 
+## Features
 
-In this video, we will create a full Realtime Chat Application. We're going to use  React on the front end, with NodeJS + Socket.io web socket library on the back end. 
+- Join a room by name
+- Messages delivered in real time with Socket.IO
+- List of the people online in the room
+- Notices when someone joins or leaves
+- Duplicate names in the same room are rejected
 
-By the end of this video, you will have a strong understanding of how to send and receive messages using web sockets and Socket.io to make any real-time application.
+Messages and users are kept in memory, so they are cleared when the server restarts.
 
-## Stay up to date with new projects
-New major projects coming soon, subscribe to the mailing list to stay up to date https://resource.jsmasterypro.com/newsletter
+## Run it
 
-Setup:
-- run ```npm i && npm start``` for both client and server side to start the development server
+Server, in the first terminal:
+
+```bash
+cd server
+npm install
+npm start
+```
+
+Client, in a second terminal:
+
+```bash
+cd client
+npm install --legacy-peer-deps
+npm start
+```
+
+The client opens at http://localhost:3000 and connects to http://localhost:5000. To use another server, set `REACT_APP_SERVER_URL` before starting the client.
+
+This project uses react-scripts 3. On Node.js 17 or newer, set `NODE_OPTIONS=--openssl-legacy-provider` before `npm start` in the client.
+
+## Built with
+
+React, Node.js, Express, Socket.IO
